@@ -45,21 +45,34 @@
 (() => {
   const key = 'eixo:cookie-consent:v1';
   const notice = document.getElementById('cookie-notice');
-  const startAnalytics = () => {
-    const id = document.querySelector('meta[name="eixo-ga4-id"]')?.content.trim();
-    if (!id || !/^G-[A-Z0-9]+$/.test(id)) return;
+  const startGoogleTags = () => {
+    const analyticsId = document.querySelector('meta[name="eixo-ga4-id"]')?.content.trim();
+    const containerId = 'GTM-MP2HJT27';
     window.dataLayer = window.dataLayer || [];
     function gtag() { window.dataLayer.push(arguments); }
-    gtag('js', new Date());
-    gtag('config', id);
-    const tag = document.createElement('script');
-    tag.async = true;
-    tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
-    document.head.appendChild(tag);
+    const loadTag = src => {
+      const tag = document.createElement('script');
+      tag.async = true;
+      tag.src = src;
+      document.head.appendChild(tag);
+    };
+    gtag('consent', 'default', {
+      analytics_storage: 'granted',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
+    });
+    if (analyticsId && /^G-[A-Z0-9]+$/.test(analyticsId)) {
+      gtag('js', new Date());
+      gtag('config', analyticsId);
+      loadTag('https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(analyticsId));
+    }
+    window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+    loadTag('https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(containerId));
   };
   let saved;
   try { saved = localStorage.getItem(key); } catch { /* Storage may be unavailable. */ }
-  if (saved === 'accepted') { startAnalytics(); return; }
+  if (saved === 'accepted') { startGoogleTags(); return; }
   if (saved === 'rejected') return;
   notice.hidden = false;
   notice.querySelectorAll('[data-cookie-choice]').forEach(button => {
@@ -67,7 +80,7 @@
       const choice = button.dataset.cookieChoice;
       try { localStorage.setItem(key, choice); } catch { /* The choice lasts for this page. */ }
       notice.hidden = true;
-      if (choice === 'accepted') startAnalytics();
+      if (choice === 'accepted') startGoogleTags();
     });
   });
 })();
