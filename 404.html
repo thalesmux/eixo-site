@@ -1,0 +1,75 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Página não encontrada | EIXO</title><meta name="description" content="O endereço que você tentou acessar não está disponível. Volte à página inicial da EIXO para conhecer nossos serviços, projetos e canais de contato.">
+<meta name="robots" content="noindex, follow"><link rel="canonical" href="https://somoseixo.com/404">
+<meta property="og:title" content="Página não encontrada | EIXO"><meta property="og:description" content="O endereço que você tentou acessar não está disponível. Volte à página inicial da EIXO para conhecer nossos serviços, projetos e canais de contato.">
+<meta property="og:url" content="https://somoseixo.com/404"><meta property="og:type" content="website"><meta property="og:site_name" content="EIXO"><meta property="og:locale" content="pt_BR">
+<meta property="og:image" content="https://somoseixo.com/eixo-og.jpg"/>
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="EIXO. Ajude seus clientes a encontrar você e dar o próximo passo."/>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" sizes="any">
+<link rel="icon" type="image/png" href="/favicon-16x16.png" sizes="16x16">
+<link rel="icon" type="image/png" href="/favicon-32x32.png" sizes="32x32">
+<link rel="icon" type="image/png" href="/favicon-48x48.png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#0251b0">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0251b0;color:#fff;font-family:system-ui,sans-serif}header,main{width:min(100% - 32px,1100px);margin-inline:auto}header{padding-block:20px}header a{display:inline-flex;align-items:center;gap:8px;color:inherit;font-size:1.5rem;font-weight:800;text-decoration:none}main{padding-block:clamp(32px,12vh,120px) 40px}h1{font-size:clamp(2rem,6vw,4.5rem);letter-spacing:-.04em;line-height:1.05;max-width:17ch;margin:0 0 20px}p{max-width:53ch;line-height:1.55;margin:0 0 24px}.cta{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 22px;border-radius:6px;background:#d1ff42;color:#0a2440;font-weight:750;text-decoration:none}a:focus-visible{outline:3px solid white;outline-offset:5px}
+</style><style>
+.cookie-notice[hidden]{display:none}
+.cookie-notice{position:fixed;z-index:100;right:16px;bottom:16px;width:min(calc(100% - 32px),400px);padding:14px 16px;border:1px solid #b7c8dc;border-radius:12px;background:#fff;color:#142848;box-shadow:0 10px 30px #061a3f35}
+.cookie-notice h2{font-size:16px;line-height:1.25;margin:0 0 4px}
+.cookie-notice p{font-size:14px;line-height:1.4;margin:0;color:#304360}
+.cookie-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.cookie-actions button{height:44px;border:1px solid #8aa7cd;border-radius:6px;background:#fff;color:#0251b0;font:inherit;font-size:14px;font-weight:750;cursor:pointer}
+.cookie-actions button[data-cookie-choice="accepted"]{background:#d1ff42;border-color:#a4c630;color:#142848}
+.cookie-actions button:focus-visible{outline:3px solid #0251b0;outline-offset:2px}
+@media(max-width:480px){.cookie-notice{right:12px;bottom:calc(12px + env(safe-area-inset-bottom));width:calc(100% - 24px);padding:12px}}
+@media(max-width:480px) and (max-height:690px){.cookie-notice{top:calc(72px + env(safe-area-inset-top));bottom:auto}}
+</style>
+</head><body><header><a href="/"><img src="/favicon.svg" alt="" width="40" height="40">EIXO</a></header><main><h1>Essa página não foi encontrada.</h1><p>O endereço que você tentou acessar não está disponível. Volte à página inicial da EIXO para conhecer nossos serviços, projetos e canais de contato.</p><a class="cta" href="/">Voltar ao início</a></main><aside class="cookie-notice" id="cookie-notice" aria-labelledby="cookie-title" hidden>
+  <div>
+    <h2 id="cookie-title">Cookies opcionais</h2>
+    <p>Se você aceitar, usamos cookies para medir o uso do site com o Google Analytics. Você pode continuar sem eles.</p>
+  </div>
+  <div class="cookie-actions">
+    <button type="button" data-cookie-choice="rejected">Rejeitar</button>
+    <button type="button" data-cookie-choice="accepted">Aceitar</button>
+  </div>
+</aside>
+<script>
+(() => {
+  const key = 'eixo:cookie-consent:v1';
+  const notice = document.getElementById('cookie-notice');
+  const startAnalytics = () => {
+    const id = document.querySelector('meta[name="eixo-ga4-id"]')?.content.trim();
+    if (!id || !/^G-[A-Z0-9]+$/.test(id)) return;
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { window.dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', id);
+    const tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
+    document.head.appendChild(tag);
+  };
+  let saved;
+  try { saved = localStorage.getItem(key); } catch { /* Storage may be unavailable. */ }
+  if (saved === 'accepted') { startAnalytics(); return; }
+  if (saved === 'rejected') return;
+  notice.hidden = false;
+  notice.querySelectorAll('[data-cookie-choice]').forEach(button => {
+    button.addEventListener('click', () => {
+      const choice = button.dataset.cookieChoice;
+      try { localStorage.setItem(key, choice); } catch { /* The choice lasts for this page. */ }
+      notice.hidden = true;
+      if (choice === 'accepted') startAnalytics();
+    });
+  });
+})();
+</script>
+</body></html>

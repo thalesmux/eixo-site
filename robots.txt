@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://somoseixo.com/sitemap.xml
