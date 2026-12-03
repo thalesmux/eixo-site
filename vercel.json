@@ -1,0 +1,36 @@
+{
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/index.html.html"
+    },
+    {
+      "source": "/sites-para-advogados",
+      "destination": "/sites-para-advogados/index.html"
+    },
+    {
+      "source": "/sites-para-arquitetos",
+      "destination": "/sites-para-arquitetos/index.html"
+    },
+    {
+      "source": "/sites-para-clinicas",
+      "destination": "/sites-para-clinicas/index.html"
+    },
+    {
+      "source": "/sites-para-dentistas",
+      "destination": "/sites-para-dentistas/index.html"
+    },
+    {
+      "source": "/sites-para-estetica",
+      "destination": "/sites-para-estetica/index.html"
+    },
+    {
+      "source": "/sites-para-nutricionistas",
+      "destination": "/sites-para-nutricionistas/index.html"
+    },
+    {
+      "source": "/sites-para-psicologos",
+      "destination": "/sites-para-psicologos/index.html"
+    }
+  ]
+}
