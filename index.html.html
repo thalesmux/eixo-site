@@ -540,6 +540,54 @@
     });
     return()=>{desktop.revert();gsap.ticker.remove(tick);instance.destroy();lenis=undefined;items.forEach(el=>el.classList.remove('is-active'));for(const p of ['--story-start','--story-length','--story-progress'])steps.style.removeProperty(p);};
   });
+  // Scroll reveals. Motion thesis: everything settles onto the axis (EIXO).
+  // Headings rise out of a masked baseline, rules draw along it, site captures open from the centre line.
+  // Content stays visible by default: these from-states exist only once this script runs.
+  const reveal=gsap.matchMedia();
+  reveal.add({motion:'(prefers-reduced-motion: no-preference)',reduce:'(prefers-reduced-motion: reduce)'},ctx=>{
+    const ease='expo.out';
+    const once=(trigger,start='top 88%')=>({trigger,start,toggleActions:'play none none none'});
+    const lift={autoAlpha:0,y:18};
+    const settle='transform,opacity,visibility';
+    if(!ctx.conditions.motion){
+      // Reduced motion: no travel, only a short fade so each block still arrives in reading order.
+      $$('.section .section-intro, .service-grid, .project-track, .steps, .faq-list, .quote-form').forEach(el=>gsap.from(el,{autoAlpha:0,duration:.3,ease:'power1.out',clearProps:'opacity,visibility',scrollTrigger:once(el,'top 92%')}));
+      return;
+    }
+    const baseline={clipPath:'inset(100% -6% -30% -6%)',yPercent:40};
+    const risen={clipPath:'inset(-30% -6% -30% -6%)',yPercent:0,ease,clearProps:'clipPath,transform'};
+    const fromAxis={clipPath:'inset(0% 50% 0% 50%)'};
+    const opened={clipPath:'inset(0% 0% 0% 0%)',ease,clearProps:'clipPath'};
+    // Hero: the one authored arrival, on load.
+    gsap.timeline()
+      .fromTo('.hero-copy h1',baseline,{...risen,duration:.85})
+      .from('.hero-copy > p',{...lift,duration:.7,ease,clearProps:settle},.3)
+      .from('.hero-actions .button',{...lift,duration:.6,ease,stagger:.08,clearProps:settle},.42)
+      .from('.hero-art',{autoAlpha:0,scale:.94,duration:1.2,ease,clearProps:settle},.1);
+    // Section openings: label, heading from the baseline, then supporting copy.
+    $$('.section .section-intro').forEach(intro=>{
+      const label=$('.section-label',intro),heading=$('h2',intro),rest=$$(':scope > p, :scope > .text-link',intro);
+      const tl=gsap.timeline({scrollTrigger:once(intro)});
+      if(label)tl.from(label,{autoAlpha:0,x:-14,duration:.5,ease,clearProps:settle});
+      tl.fromTo(heading,baseline,{...risen,duration:.9},label?.12:0);
+      if(rest.length)tl.from(rest,{...lift,duration:.65,ease,stagger:.08,clearProps:settle},'-=.55');
+    });
+    // Featured project: the capture opens from its centre line.
+    gsap.fromTo('.featured-frame img',{...fromAxis,scale:1.06},{...opened,scale:1,duration:1.15,clearProps:'clipPath,transform',scrollTrigger:once('.featured-frame','top 80%')});
+    // Services: each rule draws along the axis, then its content settles onto it.
+    gsap.timeline({scrollTrigger:once('.service-grid','top 80%')})
+      .from('.service-rule',{scaleX:0,transformOrigin:'0% 50%',duration:.9,ease,stagger:.1,clearProps:'transform'})
+      .from('.service-icon',{autoAlpha:0,scale:.82,duration:.5,ease,stagger:.1,clearProps:settle},.15)
+      .from('.service-copy',{...lift,duration:.7,ease,stagger:.1,clearProps:settle},.2);
+    // Portfolio: cards arrive as a list, each capture opening from its centre line.
+    gsap.timeline({scrollTrigger:once(track,'top 84%')})
+      .from('.project-card',{autoAlpha:0,y:32,duration:.8,ease,stagger:.07,clearProps:settle})
+      .fromTo('.project-image',fromAxis,{...opened,duration:1,stagger:.07},.05);
+    // Process steps and FAQ arrive as lists; the contact form lines up field by field.
+    gsap.from('.step',{autoAlpha:0,x:18,duration:.7,ease,stagger:.1,clearProps:settle,scrollTrigger:once('.steps','top 78%')});
+    gsap.from('.faq-item',{autoAlpha:0,y:14,duration:.55,ease,stagger:.045,clearProps:settle,scrollTrigger:once('.faq-list','top 96%')});
+    gsap.from('.quote-form .field, .quote-form .form-action',{...lift,duration:.65,ease,stagger:.09,clearProps:settle,scrollTrigger:once('.quote-form','top 82%')});
+  });
   const refresh=()=>{lenis?.resize();ScrollTrigger.refresh();};
   let touched=false;['wheel','touchstart','keydown','pointerdown'].forEach(t=>addEventListener(t,()=>{touched=true;},{once:true,passive:true}));
   const realign=()=>{if(touched||!location.hash)return;let t;try{t=document.getElementById(decodeURIComponent(location.hash.slice(1)));}catch{return;}if(!t)return;const y=scrollY+t.getBoundingClientRect().top-header.offsetHeight;if(Math.abs(y-scrollY)>4){if(lenis)lenis.scrollTo(y,{immediate:true});else scrollTo(0,y);}};
