@@ -179,7 +179,7 @@ html{scroll-padding-top:92px}
 <div class="mobile-contact dark" hidden><a class="button button-lime" data-cta href="https://wa.me/5581982059182?text=Oi%2C%20EIXO!%20Vim%20pela%20p%C3%A1gina%20de%20sites%20para%20dentistas%20e%20gostaria%20de%20conversar%20sobre%20um%20site%20para%20meu%20consult%C3%B3rio." target="_blank" rel="noopener noreferrer">Pedir orçamento <span aria-hidden="true">↗</span></a></div>
 <script src="/segmentos-assets/gsap.min.js"></script>
 <script src="/segmentos-assets/ScrollTrigger.min.js"></script>
-<script src="/segmentos-assets/lenis.min.js"></script>
+<script src="/segmentos-assets/lenis.min.js"></script><script src="/segmentos-assets/eixo-reveal.js"></script>
 <script>
 const $ = selector => document.querySelector(selector);
 const form = $('.quote-form');
@@ -314,39 +314,6 @@ if (motion) {
         .from(frame, { y: 25, scale: .97, opacity: .72, duration: .74, clearProps: 'opacity,transform' }, 0)
         .from('.mock-screen img', { x: 12, scale: 1.045, duration: .8, clearProps: 'transform' }, .06);
     }
-    if (!scrollTrigger) return;
-    const compact = matchMedia('(max-width: 740px)');
-    const animatedGroups = [
-      ['[aria-labelledby="busca-title"] .entries', ':scope > li'],
-      ['.projects', ':scope > .project'],
-      ['#processo .entries', ':scope > li'],
-      ['.offers', ':scope > .offer-body'],
-      ['#contato .section-intro'],
-      ['#contato .quote-form'],
-    ];
-    context.add('enter', targets => motion.from(targets, {
-      y: compact.matches ? 8 : 16, opacity: .8, duration: .45, stagger: .07,
-      ease: 'power2.out', clearProps: 'opacity,transform',
-    }));
-    const triggers = animatedGroups.map(([selector, children]) => {
-      const group = document.querySelector(selector);
-      return scrollTrigger.create({
-        trigger: group,
-        start: 'clamp(top 88%)',
-        once: true,
-        onEnter: () => {
-          if (group.getBoundingClientRect().bottom > 0 && !group.contains(document.activeElement)) {
-            context.enter(children ? group.querySelectorAll(children) : group);
-          }
-        },
-      });
-    });
-    const observer = new ResizeObserver(() => scrollTrigger.refresh(true));
-    observer.observe(document.querySelector('main'));
-    return () => {
-      observer.disconnect();
-      for (const trigger of triggers) trigger.kill();
-    };
   });
   media.add('(prefers-reduced-motion: no-preference)', context => {
     const dialog = document.querySelector('.quote-result');
